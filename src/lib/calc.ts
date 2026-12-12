@@ -335,6 +335,8 @@ export interface SpellcastingSummary {
   ability: AbilityKey;
   saveDC: number;
   attackBonus: number;
+  /** The spellcasting ability modifier. */
+  modifier: number;
   isPactMagic: boolean;
 }
 
@@ -351,6 +353,7 @@ export function getSpellcastingClasses(character: Character, compendium: Compend
       ability,
       saveDC: 8 + prof + mods[ability],
       attackBonus: prof + mods[ability] + getExhaustionPenalty(character),
+      modifier: mods[ability],
       isPactMagic: cls.spellcasting.progression === 'pact',
     });
   }
