@@ -28,23 +28,14 @@ a, button, [role='button'], summary {
 }
 
 /*
- * Keep the header clear of the iOS/iPadOS status bar. In a browser tab the
- * safe-area insets are 0, so nothing changes. When launched from the home
- * screen, iPadOS can draw its clock and window title over the top of the
- * page while still reporting a 0 inset, so reserve a minimum gap there.
+ * Keep the header clear of the iOS notch/status bar when the page is drawn
+ * edge to edge. iOS reserves the status bar area itself (status-bar-style
+ * "default" in index.html), so these insets are normally 0.
  */
 .app-header {
   padding-top: env(safe-area-inset-top, 0px);
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
-}
-@media (display-mode: standalone) {
-  .app-header {
-    padding-top: max(env(safe-area-inset-top, 0px), 2rem);
-  }
-}
-html.standalone .app-header {
-  padding-top: max(env(safe-area-inset-top, 0px), 2rem);
 }
 
 body {
