@@ -56,7 +56,7 @@ function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-20 pt-[env(safe-area-inset-top)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] border-b border-stone-300/60 bg-stone-100/80 backdrop-blur-md dark:border-stone-800/80 dark:bg-stone-950/80">
+      <header className="app-header sticky top-0 z-20 border-b border-stone-300/60 bg-stone-100/80 backdrop-blur-md dark:border-stone-800/80 dark:bg-stone-950/80">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight transition-opacity hover:opacity-80">
             <span

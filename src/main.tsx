@@ -17,6 +17,13 @@ import Account from './pages/Account.tsx';
 // iOS's behavior for every element on the page.
 document.addEventListener('touchstart', () => {}, { passive: true });
 
+// Older iOS versions don't support the display-mode media query, so also
+// flag home-screen launches with a class (used to pad the header below the
+// status bar; see .app-header in index.css).
+if ((navigator as Navigator & { standalone?: boolean }).standalone || window.matchMedia('(display-mode: standalone)').matches) {
+  document.documentElement.classList.add('standalone');
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HashRouter>
