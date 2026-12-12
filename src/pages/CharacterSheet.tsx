@@ -796,6 +796,14 @@ function SpellsTab({
     update({ spellsKnown: [...character.spellsKnown, key] });
   }
 
+  function forgetSpell(key: string, name: string) {
+    if (!confirm(`Remove ${name} from your known spells?`)) return;
+    update({
+      spellsKnown: character.spellsKnown.filter((k) => k !== key),
+      spellsPrepared: character.spellsPrepared.filter((k) => k !== key),
+    });
+  }
+
   return (
     <div>
       <div className="mb-4 flex flex-wrap gap-4">
@@ -996,6 +1004,14 @@ function SpellsTab({
                         <span className="pill">{sp.school}</span>
                         {sp.concentration && <span className="pill">Concentration</span>}
                         {sp.ritual && <span className="pill">Ritual</span>}
+                        <button
+                          className="btn-danger px-2 py-1 text-xs"
+                          title={`Remove ${sp.name}`}
+                          aria-label={`Remove ${sp.name}`}
+                          onClick={() => forgetSpell(sp.key, sp.name)}
+                        >
+                          Remove
+                        </button>
                       </div>
                       {isOpen && (
                         <div className="border-t border-stone-200 px-3 py-3 text-sm dark:border-stone-800">
